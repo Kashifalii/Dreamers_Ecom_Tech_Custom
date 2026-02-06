@@ -1,0 +1,1054 @@
+<!DOCTYPE html>
+<html lang="en">
+
+
+<meta http-equiv="content-type" content="text/html;charset=UTF-8" />
+
+<head>
+  <meta charset="UTF-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dreamers Ecom Tech | Home</title>
+
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="shortcut icon" href="assets/images/favicon.jpg" type="image/x-icon">
+  <link rel="icon" href="assets/images/favicon.jpg" type="image/x-icon">
+  <!--- End favicon-->
+
+  <link
+    href="https://fonts.googleapis.com/css2?family=Arimo:ital,wght@0,400..700;1,400..700&amp;family=Bricolage+Grotesque:opsz,wght@12..96,200..800&amp;family=Familjen+Grotesk:ital,wght@0,400..700;1,400..700&amp;family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&amp;family=Playfair+Display:ital,wght@0,400..900;1,400..900&amp;family=Syne:wght@400..800&amp;display=swap"
+    rel="stylesheet">
+  <!-- End google font  -->
+
+  <link rel="stylesheet" href="assets/css/bootstrap.min.css">
+  <link rel="stylesheet" href="assets/css/magnific-popup.css">
+  <link rel="stylesheet" href="assets/css/swiper-bundle.min.css">
+  <link rel="stylesheet" href="assets/css/animate.css">
+  <link rel="stylesheet" href="assets/css/custom-font.css">
+  <link rel="stylesheet" href="assets/css/fontawesome.css">
+  <link rel="stylesheet" href="assets/css/aos.css">
+  <link rel="stylesheet" href="assets/css/icomoon.css">
+
+  
+
+  <!-- Code Editor  -->
+
+  <link rel="stylesheet" href="assets/css/main.css">
+  <link rel="stylesheet" href="assets/css/app.min.css">
+
+  <style>
+        /* 1. Chat Floating Button */
+        #chat-trigger {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            width: 60px;
+            height: 60px;
+            background: #FBC21D; /* Matches your yellow button theme */
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+            z-index: 9999;
+            transition: transform 0.3s ease;
+        }
+
+        #chat-trigger:hover { transform: scale(1.1); }
+
+        /* 2. Chat Window Container */
+        #chat-window {
+            position: fixed;
+            bottom: 100px;
+            right: 30px;
+            width: 350px;
+            height: 500px;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 15px 50px rgba(0,0,0,0.15);
+            display: none; /* Hidden by default */
+            flex-direction: column;
+            overflow: hidden;
+            z-index: 9999;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            border: 1px solid #eee;
+        }
+
+        /* 3. Header */
+        .chat-header {
+            background: #1D263A; /* Matches your navbar dark theme */
+            color: white;
+            padding: 20px;
+            font-weight: bold;
+            display: flex;
+            justify-content: space-between;
+        }
+
+        /* 4. Chat Body */
+        #chat-body {
+            flex-grow: 1;
+            padding: 20px;
+            overflow-y: auto;
+            background: #f9f9f9;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .message {
+            max-width: 80%;
+            padding: 10px 15px;
+            border-radius: 15px;
+            font-size: 14px;
+            line-height: 1.4;
+        }
+
+        .ai-msg { background: #E8EBF0; align-self: flex-start; border-bottom-left-radius: 2px; }
+        .user-msg { background: #FBC21D; color: #1D263A; align-self: flex-end; border-bottom-right-radius: 2px; }
+
+        /* 5. Input Area */
+        .chat-footer {
+            padding: 15px;
+            background: white;
+            border-top: 1px solid #eee;
+            display: flex;
+            gap: 10px;
+        }
+
+        .chat-footer input {
+            flex-grow: 1;
+            border: 1px solid #ddd;
+            padding: 10px;
+            border-radius: 20px;
+            outline: none;
+        }
+    </style>
+
+
+</head>
+
+<body class="light">
+
+  <div class="aximo-preloader-wrap">
+    <div class="aximo-preloader">
+      <div></div>
+      <div></div>
+      <div></div>
+      <div></div>
+    </div>
+  </div>
+
+
+
+  <div id="chat-trigger" onclick="toggleChat()">
+<svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path></svg>
+</div>
+
+<div id="chat-window">
+<div class="chat-header">
+<span>AI Assistant</span>
+<span style="cursor:pointer" onclick="toggleChat()">×</span>
+</div>
+<div id="chat-body">
+<div class="message ai-msg">Hello! How can I help you with our expert services today?</div>
+</div>
+<div class="chat-footer">
+<input type="text" id="user-input" placeholder="Type a message...">
+<button onclick="sendMessage()" style="background:none; border:none; color:#1D263A; font-weight:bold; cursor:pointer">Send</button>
+</div>
+</div>
+
+<script>
+function toggleChat() {
+const chat = document.getElementById('chat-window');
+chat.style.display = (chat.style.display === 'flex') ? 'none' : 'flex';
+}
+
+function sendMessage() {
+const input = document.getElementById('user-input');
+const body = document.getElementById('chat-body');
+
+if (input.value.trim() === "") return;
+
+// Add User Message
+body.innerHTML += `<div class="message user-msg">${input.value}</div>`;
+
+// Clear Input
+const userText = input.value;
+input.value = "";
+
+// Placeholder for AI Response (This is where your API Call goes)
+setTimeout(() => {
+body.innerHTML += `<div class="message ai-msg">I'm currently a demo. To talk to me, connect my brain to the ChatGPT API!</div>`;
+body.scrollTop = body.scrollHeight;
+}, 1000);
+}
+</script>
+
+
+
+
+
+
+
+<!--   <header class="site-header aximo-header-section aximo-header3 bg-light3" id="sticky-menu"> -->
+  <header class="site-header aximo-header-section aximo-header3 custom-header-color" id="sticky-menu">   
+
+    <div class="container">
+      <nav class="navbar site-navbar">
+        <!-- Brand Logo-->
+        <div class="brand-logo">
+          <a href='index.html'>
+            <img src="assets/images/logo/logo.png" alt="" class="light-version-logo" width="150px">
+          </a>
+
+        </div>
+        <div class="menu-block-wrapper">
+          <div class="menu-overlay"></div>
+          <nav class="menu-block" id="append-menu-header">
+            <div class="mobile-menu-head">
+              <div class="go-back">
+                <i class="fa fa-angle-left"></i>
+              </div>
+              <div class="current-menu-title"></div>
+              <div class="mobile-menu-close">&times;</div>
+            </div>
+            <ul class="site-menu-main">
+              <li class="nav-item">
+                <a class='nav-link-item' href='index.html'>Home</a>
+              </li>
+              <li class="nav-item">
+                <a class='nav-link-item' href='about-us.html'>About Us</a>
+              </li>
+
+              <li class="nav-item">
+                <a class='nav-link-item' href='contact-us.html'>Contact Us</a>
+              </li>
+            </ul>
+          </nav>
+        </div>
+
+        <div class="header-btn header-btn-l1 ms-auto d-none d-xs-inline-flex">
+          <div class="aximo-header-wrap">
+            <div class="aximo-social-icon header-social">
+              <ul>
+                <li>
+                  <a href="https://twitter.com/" target="_blank">
+                    <i class="icon-twitter"></i>
+                  </a>
+                </li>
+                <li>
+                  <a href="https://www.facebook.com/profile.php?id=61568714220133" target="_blank">
+                    <i class="icon-facebook"></i>
+                  </a>
+                </li>
+                <li>
+                  <a href="https://www.instagram.com/truenorth08/" target="_blank">
+                    <i class="icon-instagram"></i>
+                  </a>
+                </li>
+                <li>
+                  <a href="https://www.linkedin.com/" target="_blank">
+                    <i class="icon-linkedin"></i>
+                  </a>
+                </li>
+              </ul>
+            </div>
+            <a class='aximo-default-btn pill aximo-header-btn yellow-btn' href='contact-us.html'>
+              <span class="aximo-label-up">Talk to an expert</span>
+             <!--<span class="aximo-label-up">Talk to an expert</span> -->
+            </a>
+          </div>
+        </div>
+        <!-- mobile menu trigger -->
+        <div class="mobile-menu-trigger">
+          <span></span>
+        </div>
+        <!--/.Mobile Menu Hamburger Ends-->
+      </nav>
+    </div>
+  </header>
+  <!--End landex-header-section -->
+
+
+
+
+
+
+
+
+  <div class="aximo-all-section bg-light3">
+
+    <div class="aximo-hero-section3">
+      <div class="container">
+        <div class="row aximo_screenfix_right">
+          <div class="col-lg-6 d-flex align-items-center">
+            <div class="aximo-hero-content3">
+              <h1>
+                Dreamers Ecom Tech
+              </h1>
+              <p>At Dreamers Ecom Tech, we specialize in enhancing your online store’s visibility, driving targeted
+                organic traffic, and securing top rankings for the most profitable eCommerce keywords—giving your
+                business the competitive edge it deserves.</p>
+              <div class="aximo-hero-subscription">
+                <form action="#">
+                  <input type="email" placeholder="Enter your email address">
+                  <button id="aximo-hero-subscription-btn" type="submit">
+                    <span class="aximo-label-up">Get started</span>
+                    <span class="aximo-label-up">Get started</span>
+                  </button>
+                </form>
+              </div>
+              <div class="aximo-hero-rating">
+                <ul>
+                  <li><img src="assets/images/v3/star.svg" alt=""></li>
+                  <li><img src="assets/images/v3/star.svg" alt=""></li>
+                  <li><img src="assets/images/v3/star.svg" alt=""></li>
+                  <li><img src="assets/images/v3/star.svg" alt=""></li>
+                  <li><img src="assets/images/v3/star.svg" alt=""></li>
+                  <li>4.8/5 stars based on 1K client reviews</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+          <div class="col-lg-6">
+            <div class="aximo-hero-thumb3-wrap">
+              <div class="aximo-hero-thumb3">
+                <img src="assets/images/v3/hero-thumb.png" alt="">
+                <div class="aximo-hero-thumb-shape2">
+                  <img src="assets/images/v3/shape-monitor.png" alt="">
+                </div>
+                <div class="aximo-hero-thumb-shape3">
+                  <img src="assets/images/v3/shape-ayna.png" alt="">
+                </div>
+              </div>
+              <div class="aximo-hero-thumb-shape1 wow wow fadeInRight" data-wow-delay="0s">
+                <img src="assets/images/v3/star-shape.png" alt="">
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </div>
+    </div>
+    <!-- End section -->
+
+
+
+
+    <div class="aximo-counter-section dark-bg">
+      <div id="aximo-counter"></div>
+      <div class="container">
+        <div class="aximo-counter-title">
+          <p>Our results speak for our ability to succeed</p>
+        </div>
+        <div class="aximo-counter-wrap3">
+          <div class="aximo-counter-data3 wow fadeInUpX" data-wow-delay="0.1s">
+            <h2><em>.</em><span data-percentage="13" class="aximo-counter"></span>+</h2>
+            <p>Years of experience</p>
+          </div>
+          <div class="aximo-counter-data3 wow fadeInUpX" data-wow-delay="0.2s">
+            <h2><em>.</em><span data-percentage="85" class="aximo-counter"></span>%</h2>
+            <p>Average Conversion Rate</p>
+          </div>
+          <div class="aximo-counter-data3 wow fadeInUpX" data-wow-delay="0.3s">
+            <h2><em>.</em><span data-percentage="60" class="aximo-counter"></span>m</h2>
+            <p>Traffic Generated</p>
+          </div>
+          <div class="aximo-counter-data3 wow fadeInUpX" data-wow-delay="0.4s">
+            <h2><em>.</em><span data-percentage="100" class="aximo-counter"></span>%</h2>
+            <p>Client satisfaction score</p>
+          </div>
+        </div>
+      </div>
+
+    </div>
+    <!-- End section -->
+
+    <div class="section aximo-section-padding2">
+      <div class="container">
+        <div class="row">
+          <div class="col-lg-5">
+            <div class="aximo-content-thumb wow fadeInLeft" data-wow-delay="0.1s">
+              <img src="assets/images/v3/thumb1.png" alt="">
+              <div class="aximo-thumb-shape1">
+                <img src="assets/images/v3/shape2.png" alt="">
+              </div>
+            </div>
+          </div>
+          <div class="col-lg-6 offset-lg-1">
+            <div class="aximo-default-content familjen-grotesk">
+              <h2>Who We Are</h2>
+              <p>We are Dreamers Ecom Tech, an eCommerce agency based in Gilgit, dedicated to empowering businesses
+                across the globe. With our expertise in eCommerce solutions, we help brands grow, scale, and succeed in
+                the digital marketplace—no matter where they are in the world.</p>
+            </div>
+            <div class="aximo-btn-wrap">
+              <a class='aximo-default-btn pill yellow-btn' href='contact-us.html'>
+                <span class="aximo-label-up">Explore more</span>
+                <span class="aximo-label-up">Explore more</span>
+              </a>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+    <!-- End section -->
+
+    <div class="section aximo-section-padding6 overflow-hidden">
+      <div class="container">
+        <div class="row">
+          <div class="col-lg-5 order-lg-1 offset-lg-1">
+            <div class="aximo-content-thumb wow fadeInRight" data-wow-delay="0.2s">
+              <img src="assets/images/v3/thumb2.png" alt="">
+              <div class="aximo-thumb-shape2">
+                <img src="assets/images/v3/shape1.png" alt="">
+              </div>
+            </div>
+          </div>
+          <div class="col-lg-6">
+            <div class="aximo-default-content familjen-grotesk">
+              <h2>Boost Online Sales with Custom eCommerce SEO</h2>
+              <p>Our eCommerce SEO strategies are designed to attract the right customers, enhance your store’s
+                performance, and build a stronger online presence that drives consistent sales growth.</p>
+              <div class="aximo-list-icon">
+                <ul>
+                  <li><img src="assets/images/v3/check.svg" alt=""> On-page optimizing your web pages to improve
+                    rankings</li>
+                  <li><img src="assets/images/v3/check.svg" alt=""> Keyword research to identify relevant search and
+                    phrases</li>
+                  <li><img src="assets/images/v3/check.svg" alt=""> Continuously monitor search engine algorithm changes
+                  </li>
+                </ul>
+              </div>
+
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+    <!-- End section -->
+
+    <div class="section aximo-section-padding dark-bg overflow-hidden position-relative">
+      <div class="container">
+        <div class="aximo-section-title center familjen-grotesk light">
+          <h2>
+            Our professional SEO services for you
+          </h2>
+        </div>
+        <div class="aximo-iconbox-column">
+          <div class="aximo-iconbox-wrap3 wow fadeInUpX" data-wow-delay="0.1s">
+            <div class="aximo-iconbox-icon3">
+              <img src="assets/images/v3/logo-1.webp" alt="" width="100px">
+            </div>
+            <div class="aximo-iconbox-data3">
+              <h3>Amazon FBA</h3>
+              <p>Amazon FBA (Fulfillment by Amazon) is a service that allows sellers to store their products in Amazon’s
+                fulfillment centers. Amazon handles storage, packaging, shipping, and customer service, making it easier
+                for businesses to scale and reach more customers efficiently.</p>
+
+              <a class='aximo-service-icon' href='single-service.html'><img src="assets/images/icon/arrow-right4.svg"
+                  alt=""></a>
+            </div>
+          </div>
+          <div class="aximo-iconbox-wrap3 wow fadeInUpX" data-wow-delay="0.2s">
+            <div class="aximo-iconbox-icon3">
+              <img src="assets/images/v3/logo-2.png" alt="" width="100px">
+            </div>
+            <div class="aximo-iconbox-data3">
+              <h3>Amazon Pl</h3>
+              <p>Our Amazon Private Label (PL) service helps you build your own branded products on Amazon. We handle
+                product research, sourcing, branding, listing optimization, and launch strategies—empowering you to
+                create a successful, scalable business under your own brand.</p>
+              <a class='aximo-service-icon' href='single-service.html'><img src="assets/images/icon/arrow-right4.svg"
+                  alt=""></a>
+            </div>
+          </div>
+          <div class="aximo-iconbox-wrap3 wow fadeInUpX" data-wow-delay="0.3s">
+            <div class="aximo-iconbox-icon3">
+              <img src="assets/images/v3/logo-3.webp" width="100px" alt="">
+            </div>
+            <div class="aximo-iconbox-data3">
+              <h3>Tiktok shop</h3>
+              <p>We help businesses launch and grow their TikTok Shop by optimizing product listings, managing
+                campaigns, and leveraging TikTok’s unique features to drive sales and brand engagement.</p>
+              <a class='aximo-service-icon' href='single-service.html'><img src="assets/images/icon/arrow-right4.svg"
+                  alt=""></a>
+            </div>
+          </div>
+          <div class="aximo-iconbox-wrap3 wow fadeInUpX" data-wow-delay="0.4s">
+            <div class="aximo-iconbox-icon3">
+              <img src="assets/images/v3/logo-4.png" width="100px" alt="">
+            </div>
+            <div class="aximo-iconbox-data3">
+              <h3>Shopify</h3>
+              <p>Content can take many forms, including blog posts, articles, videos, infographics & high-quality and
+                informative content.</p>
+              <a class='aximo-service-icon' href='single-service.html'><img src="assets/images/icon/arrow-right4.svg"
+                  alt=""></a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="aximo-iconbox-shape wow fadeInDown" data-wow-delay="0.2s">
+        <img src="assets/images/v3/star-shape-half.png" alt="">
+      </div>
+
+    </div>
+    <!-- End section -->
+
+    <div class="section aximo-section-padding2">
+      <div class="container">
+        <div class="row">
+          <div class="col-lg-5">
+            <div class="aximo-content-thumb-wrap">
+              <div class="aximo-content-thumb2 wow fadeInUpX" data-wow-delay="0.1s">
+                <img src="assets/images/v3/thumb3.png" alt="">
+              </div>
+              <div class="aximo-thumb-shape1">
+                <img src="assets/images/v3/shape3.png" alt="">
+              </div>
+            </div>
+          </div>
+          <div class="col-lg-6 offset-lg-1">
+            <div class="aximo-default-content familjen-grotesk">
+              <h3>Our Simplified & Impactful Amazon Growth Steps</h3>
+              <p>We take time to understand your brand, products, and goals, then design a clear step-by-step Amazon
+                strategy
+                to maximize visibility, sales, and growth.</p>
+
+              <div class="aximo-accordion-wrap aximo-accordion-wrap3">
+                <div class="aximo-accordion-item open">
+                  <div class="aximo-accordion-header">
+                    <p>Product Research & Listing Optimization</p>
+                  </div>
+                  <div class="aximo-accordion-body">
+                    <p>We begin by identifying winning products, analyzing competitors, and optimizing your product
+                      listings with
+                      compelling titles, bullet points, and descriptions to attract the right audience.</p>
+                  </div>
+                </div>
+
+                <div class="aximo-accordion-item">
+                  <div class="aximo-accordion-header">
+                    <p>Amazon PPC & Advertising Campaigns</p>
+                  </div>
+                  <div class="aximo-accordion-body">
+                    <p>Boost product visibility with targeted Sponsored Ads, Display Ads, and advanced PPC campaigns
+                      designed
+                      to increase sales and maximize ROI.</p>
+                  </div>
+                </div>
+
+                <div class="aximo-accordion-item">
+                  <div class="aximo-accordion-header">
+                    <p>Performance Tracking & Ongoing Growth</p>
+                  </div>
+                  <div class="aximo-accordion-body">
+                    <p>We continuously track your store’s performance using Amazon Seller tools, refine campaigns, and
+                      create
+                      engaging content to keep your brand ahead of the competition.</p>
+                  </div>
+                </div>
+              </div>
+
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  </div>
+  </div>
+  <!-- End section -->
+
+  <div class="aximo-auto-text-slider-section">
+    <div class="swiper aximo-auto-slider">
+      <div class="swiper-wrapper">
+        <div class="swiper-slide">
+          <div class="aximo-auto-slider-item">
+            <h3># Online Marketing</h3>
+          </div>
+        </div>
+        <div class="swiper-slide">
+          <div class="aximo-auto-slider-item">
+            <h3># SEO Expert</h3>
+          </div>
+        </div>
+        <div class="swiper-slide">
+          <div class="aximo-auto-slider-item">
+            <h3># Content Marketing</h3>
+          </div>
+        </div>
+        <div class="swiper-slide">
+          <div class="aximo-auto-slider-item">
+            <h3># Link Building</h3>
+          </div>
+        </div>
+        <div class="swiper-slide">
+          <div class="aximo-auto-slider-item">
+            <h3># Digital Strategy</h3>
+          </div>
+        </div>
+        <div class="swiper-slide">
+          <div class="aximo-auto-slider-item">
+            <h3># Google Rankings</h3>
+          </div>
+        </div>
+        <div class="swiper-slide">
+          <div class="aximo-auto-slider-item">
+            <h3># Online Marketing</h3>
+          </div>
+        </div>
+        <div class="swiper-slide">
+          <div class="aximo-auto-slider-item">
+            <h3># SEO Expert</h3>
+          </div>
+        </div>
+        <div class="swiper-slide">
+          <div class="aximo-auto-slider-item">
+            <h3># Content Marketing</h3>
+          </div>
+        </div>
+        <div class="swiper-slide">
+          <div class="aximo-auto-slider-item">
+            <h3># Link Building</h3>
+          </div>
+        </div>
+        <div class="swiper-slide">
+          <div class="aximo-auto-slider-item">
+            <h3># Digital Strategy</h3>
+          </div>
+        </div>
+        <div class="swiper-slide">
+          <div class="aximo-auto-slider-item">
+            <h3># Google Rankings</h3>
+          </div>
+        </div>
+        <div class="swiper-slide">
+          <div class="aximo-auto-slider-item">
+            <h3># Online Marketing</h3>
+          </div>
+        </div>
+        <div class="swiper-slide">
+          <div class="aximo-auto-slider-item">
+            <h3># SEO Expert</h3>
+          </div>
+        </div>
+        <div class="swiper-slide">
+          <div class="aximo-auto-slider-item">
+            <h3># Content Marketing</h3>
+          </div>
+        </div>
+        <div class="swiper-slide">
+          <div class="aximo-auto-slider-item">
+            <h3># Link Building</h3>
+          </div>
+        </div>
+        <div class="swiper-slide">
+          <div class="aximo-auto-slider-item">
+            <h3># Digital Strategy</h3>
+          </div>
+        </div>
+        <div class="swiper-slide">
+          <div class="aximo-auto-slider-item">
+            <h3># Google Rankings</h3>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <!-- End section -->
+
+  <div class="section aximo-section-padding3 position-relative">
+    <div class="container">
+      <div class="aximo-section-title familjen-grotesk">
+        <div class="row">
+          <div class="col-lg-6">
+            <h2>Increase revenue with custom SEO</h2>
+          </div>
+          <div class="col-lg-6 d-flex align-items-center justify-content-end">
+            <div class="aximo-title-btn">
+              <a class='aximo-default-btn pill yellow-btn' href='team.html'>
+                <span class="aximo-label-up">Meet our team</span>
+                <span class="aximo-label-up">Meet our team</span>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="row">
+        <div class="col-xl-3 col-md-6">
+          <div class="aximo-team-wrap2 wow fadeInUpX" data-wow-delay="0.1s">
+            <div class="aximo-team-thumb2">
+              <img src="assets/images/team/team5.jpg" alt="">
+            </div>
+            <div class="aximo-team-data2">
+              <a href='#'>
+                <h4>Syed hasnat jamal</h4>
+              </a>
+              <p>CEO & Founder of Prime TRUE North</p>
+            </div>
+          </div>
+        </div>
+        <div class="col-xl-3 col-md-6">
+          <div class="aximo-team-wrap2 wow fadeInUpX" data-wow-delay="0.2s">
+            <div class="aximo-team-thumb2">
+              <img src="assets/images/team/team6.jpg" alt="">
+            </div>
+            <div class="aximo-team-data2">
+              <a href='#'>
+                <h4>Syed Mustafa</h4>
+              </a>
+              <p>CFO of Brand True North</p>
+            </div>
+          </div>
+        </div>
+        <div class="col-xl-3 col-md-6">
+          <div class="aximo-team-wrap2 wow fadeInUpX" data-wow-delay="0.3s">
+            <div class="aximo-team-thumb2">
+              <img src="assets/images/team/team7.jpg" alt="">
+            </div>
+            <div class="aximo-team-data2">
+              <a href='#'>
+                <h4>Mir Hassan Askri</h4>
+              </a>
+              <p>CTO</p>
+            </div>
+          </div>
+        </div>
+        <div class="col-xl-3 col-md-6">
+          <div class="aximo-team-wrap2 wow fadeInUpX" data-wow-delay="0.3s">
+            <div class="aximo-team-thumb2">
+              <img src="assets/images/team/team8.jpg" alt="">
+            </div>
+            <div class="aximo-team-data2">
+              <a href='#'>
+                <h4>Salma Ali</h4>
+              </a>
+              <p>Amazon pl Expert</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="aximo-star-shape-half wow fadeInLeft" data-wow-delay="0.2s">
+      <img src="assets/images/v3/star-shape-half2.jpg" alt="">
+    </div>
+  </div>
+  <!-- End section -->
+
+
+
+
+<div class="section aximo-section-padding6" style="display:flex; justify-content:center;">
+  <div class="container" style="width:60%;">
+
+    <div class="aximo-section-title familjen-grotesk" style="text-align:left;">
+      <div class="row">
+        <div class="col-lg-12">
+          <h3 style="font-size:22px;">Frequently Asked Questions</h3>
+          <p style="font-size:18px;">At Dreamers Ecom Tech, we guide you through every step of building <br> and scaling your Amazon business. Here are some common questions<br>our clients ask:</p>
+        </div>
+      </div>
+    </div>
+
+  <div class="faq-section">
+
+  <div class="faq-item">
+    <div class="faq-question">What is Amazon FBA?</div>
+    <div class="faq-answer">
+      Amazon FBA (Fulfillment by Amazon) is a service where sellers send their products to Amazon’s warehouses. Amazon then stores, packs, ships, and manages customer service and returns on your behalf. This allows you to focus on growing your business while Amazon handles logistics.
+    </div>
+  </div>
+
+  <div class="faq-item">
+    <div class="faq-question">What is Amazon FBM?</div>
+    <div class="faq-answer">
+      Amazon FBM (Fulfillment by Merchant) means the seller is responsible for storing, packing, and shipping products directly to customers. You also manage customer service and returns yourself.
+    </div>
+  </div>
+
+  <div class="faq-item">
+    <div class="faq-question">Which is better – FBA or FBM?</div>
+    <div class="faq-answer">
+      It depends on your goals:
+      <ul>
+        <li><strong>FBA:</strong> Best for sellers who want fast shipping, Prime eligibility, and less hassle with logistics.</li>
+        <li><strong>FBM:</strong> Ideal if you already have a fulfillment system, sell large/bulky products, or want to reduce Amazon storage fees.</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="faq-item">
+    <div class="faq-question">What is Dropshipping on Amazon?</div>
+    <div class="faq-answer">
+      Dropshipping is a model where you sell products without holding inventory. When a customer orders, you purchase from a supplier who ships directly to the customer. On Amazon, dropshipping is allowed if you follow their policies and always ship products under your business name.
+    </div>
+  </div>
+
+  <div class="faq-item">
+    <div class="faq-question">Is dropshipping allowed on Amazon?</div>
+    <div class="faq-answer">
+      Yes, but Amazon has strict rules:
+      <ul>
+        <li>You must be the official seller of record.</li>
+        <li>Packing slips and invoices must display your business name, not the supplier’s.</li>
+        <li>You are fully responsible for customer service and returns.</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="faq-item">
+    <div class="faq-question">What is a generic product on Amazon?</div>
+    <div class="faq-answer">
+      A generic product is an unbranded item, sold without a registered trademark or brand name. For example, “Wireless Earbuds” without a brand logo would be considered generic.
+    </div>
+  </div>
+
+  <div class="faq-item">
+    <div class="faq-question">Can I sell generic products on Amazon?</div>
+    <div class="faq-answer">
+      Yes, you can. However, generic products often face high competition and lower customer trust compared to branded products.
+    </div>
+  </div>
+
+  <div class="faq-item">
+    <div class="faq-question">What does Amazon A to Z work mean?</div>
+    <div class="faq-answer">
+      At <strong>Dreamers Ecom Tech</strong>, our Amazon A to Z services cover everything you need to succeed on Amazon:
+      <ul>
+        <li>Product Research & Sourcing</li>
+        <li>Listing Creation & Optimization</li>
+        <li>PPC Campaigns & Advertising</li>
+        <li>Inventory & Order Management</li>
+        <li>Customer Service Support</li>
+        <li>Reports, Analytics & Scaling Strategies</li>
+      </ul>
+      We handle the complete process so you can focus on growth.
+    </div>
+  </div>
+
+  <div class="faq-item">
+    <div class="faq-question">Which model is best for beginners – FBA, FBM, or Dropshipping?</div>
+    <div class="faq-answer">
+      <ul>
+        <li><strong>FBA:</strong> Easiest for beginners since Amazon handles shipping and customer support.</li>
+        <li><strong>FBM:</strong> Suitable for sellers with their own storage and delivery system.</li>
+        <li><strong>Dropshipping:</strong> Low-investment, but requires careful compliance with Amazon policies.</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="faq-item">
+    <div class="faq-question">How much investment is needed to start Amazon FBA?</div>
+    <div class="faq-answer">
+      On average, you need $1,500 – $5,000 to launch a successful FBA business. This covers inventory, Amazon fees, shipping, and marketing. The exact cost depends on the product category and supplier pricing.
+    </div>
+  </div>
+
+</div>
+
+
+
+  <div class="section dark-bg aximo-section-padding2 position-relative overflow-hidden">
+    <div class="container">
+      <div class="row">
+        <div class="col-lg-7">
+          <div class="aximo-default-content familjen-grotesk light m-right-gap">
+            <h2>Boost Online Sales with Custom eCommerce PPC & Dropshipping</h2>
+            <p>We leverage proven PPC strategies and expert Amazon dropshipping solutions to elevate your eCommerce
+              store—enhancing traffic, streamlining operations, and driving scalable growth.</p>
+            <div class="aximo-contact-info">
+              <h3>Contact us directly:</h3>
+              <ul>
+                <li>
+                  <a href="#">
+                    <i class="icon-phone"></i>
+                    +92 344 8832897
+                  </a>
+
+                </li>
+                <li>
+                  <a href="#">
+                    <i class="icon-message"></i>
+                    Info@dreamersecomtech.com
+                  </a>
+                </li>
+                <li>
+                  <a href="#">
+                    <i class="icon-map"></i>
+                    FLH Cabin #12 Gilgit Baltistan, Pakistan
+                  </a>
+                </li>
+              </ul>
+            </div>
+          </div>
+        </div>
+        <div class="col-lg-5">
+          <div class="aximo-form-wrap2">
+            <h3>Send us a message</h3>
+            <p>Fill out the form and our expert will get back to you with a free analysis and proposal</p>
+            <form action="#">
+              <div class="aximo-form-field2">
+                <input type="text" placeholder="Enter full name">
+              </div>
+              <div class="aximo-form-field2">
+                <input type="email" placeholder="Enter email address">
+              </div>
+              <div class="aximo-form-field2">
+                <textarea name="textarea" placeholder="Write us your questions"></textarea>
+              </div>
+              <button id="aximo-submit-btn2" type="submit">
+                <span class="aximo-label-up">Submit now</span>
+                <span class="aximo-label-up">Submit now</span>
+              </button>
+            </form>
+          </div>
+        </div>
+      </div>
+
+    </div>
+    <div class="aximo-star-shape-half2 wow fadeInUp" data-wow-delay="0.2s">
+      <img src="assets/images/v3/star-shape-half3.png" alt="">
+    </div>
+  </div>
+  <!-- End section -->
+
+
+
+
+  </div>
+
+
+
+
+
+  <footer class="aximo-footer-section">
+    <div class="container">
+      <div class="aximo-footer-top2">
+      </div>
+      <div class="aximo-footer-bottom three">
+        <div class="row">
+          <div class="col-xl-6">
+            <div class="aximo-copywright three">
+              <p>&copy;Copyright 2024, All Rights Reserved by Dreamers Ecom Tech</p>
+            </div>
+          </div>
+          <div class="col-xl-6">
+            <div class="aximo-footer-menu2">
+              <ul>
+                <li><a href="#">Home</a></li>
+                <li><a href="#">About Us</a></li>
+                <li><a href="#">Services</a></li>
+                <li><a href="#">Projects</a></li>
+                <li><a href="#">Pages</a></li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+
+
+
+
+  <!-- scripts -->
+  <script src="assets/js/jquery-3.6.0.min.js"></script>
+  <script src="assets/js/bootstrap.bundle.min.js"></script>
+  <script src="assets/js/aos.js"></script>
+  <script src="assets/js/menu/menu.js"></script>
+  <script src="assets/js/gsap.min.js"></script>
+  <script src="assets/js/isotope.pkgd.min.js"></script>
+  <script src="assets/js/jquery.magnific-popup.min.js"></script>
+  <script src="assets/js/swiper-bundle.min.js"></script>
+  <script src="assets/js/countdown.js"></script>
+  <script src="assets/js/wow.min.js"></script>
+  <script src="assets/js/SplitText.min.js"></script>
+  <script src="assets/js/ScrollTrigger.min.js"></script>
+  <script src="assets/js/ScrollSmoother.min.js"></script>
+  <script src="assets/js/skill-bar.js"></script>
+  <script src="assets/js/infinite-slider.js"></script>
+  <script src="assets/js/image-resizing.js"></script>
+  <!-- <script src="assets/js/scrollsmooth.js"></script> -->
+  <script src="assets/js/faq.js"></script>
+  <script src="https://maps.googleapis.com/maps/api/js?v=3&amp;key=AIzaSyArZVfNvjnLNwJZlLJKuOiWHZ6vtQzzb1Y"></script>
+
+  <script src="assets/js/app.js"></script>
+
+ 
+
+
+  <div id="whatsapp-widget">
+    <div id="whatsapp-popup" class="chat-window">
+        <div class="chat-header">
+            <strong>Talk to a Real Agent</strong>
+            <span onclick="toggleWhatsApp()" style="cursor:pointer">×</span>
+        </div>
+        <div class="chat-body">
+            <p>Hi there! 👋<br>How can I help you today?</p>
+            <button onclick="openWhatsApp()">Start Chat</button>
+        </div>
+    </div>
+    
+    <button class="whatsapp-btn" onclick="toggleWhatsApp()">
+        <img src="https://upload.wikimedia.org/wikipedia/commons/6/6b/WhatsApp.svg" width="30">
+    </button>
+</div>
+
+
+<script>
+  // Get all accordion headers
+  const headers = document.querySelectorAll('.aximo-accordion-header');
+
+  headers.forEach(header => {
+    header.addEventListener('click', () => {
+      const item = header.parentElement;
+
+      // Toggle active class for this item
+      item.classList.toggle('active');
+
+      // Optional: collapse other items when one is clicked
+      // headers.forEach(h => {
+      //   if (h !== header) h.parentElement.classList.remove('active');
+      // });
+    });
+  });
+</script>
+
+
+
+<script>
+const faqItems = document.querySelectorAll('.faq-item');
+
+faqItems.forEach(item => {
+  const question = item.querySelector('.faq-question');
+
+  question.addEventListener('click', () => {
+    // Close all other items
+    faqItems.forEach(i => {
+      if (i !== item) {
+        i.classList.remove('active');
+      }
+    });
+
+    // Toggle current item
+    item.classList.toggle('active');
+  });
+});
+</script>
+
+
+
+
+</body>
+
+<!-- Mirrored from aximo.netlify.app/index-03 by HTTrack Website Copier/3.x [XR&CO'2014], Thu, 21 Aug 2025 12:22:54 GMT -->
+
+</html>
