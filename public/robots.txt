@@ -1,0 +1,10 @@
+User-agent: *
+Allow: /
+Disallow: /api/
+Disallow: /_next/
+Disallow: /public/
+
+Sitemap: https://dreamers.tech/sitemap.xml
+
+# Crawl delay for polite bots
+Crawl-delay: 1
